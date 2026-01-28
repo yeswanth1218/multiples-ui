@@ -42,8 +42,10 @@ export default function App() {
       <TaskProvider>
         <BrowserRouter>
           <Routes>
-            {/* Login Route */}
-            <Route path="/" element={<LoginPage />} />
+            {/* DEMO MODE: Redirect to Portfolio */}
+            <Route path="/" element={<Navigate to="/dashboard/portfolio" replace />} />
+            {/* Login Route (kept for reference) */}
+            {/* <Route path="/login" element={<LoginPage />} /> */}
 
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={<DashboardLayout />}>

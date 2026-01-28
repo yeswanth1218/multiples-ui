@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import multiplesLogo from '../assets/multiples.png';
 import {
     Bell,
     CheckSquare,
@@ -102,9 +101,9 @@ const DashboardLayout = () => {
                 <div className="h-16 flex items-center px-6 border-b border-transparent flex-shrink-0">
                     <div className="flex items-center gap-2">
                         {sidebarOpen ? (
-                            <img src={multiplesLogo} alt="Multiples Logo" className="h-8 object-contain dark:brightness-0 dark:invert" />
+                            <h1 className="text-xl font-bold text-gray-900 dark:text-white">DataMeadows</h1>
                         ) : (
-                            <img src={multiplesLogo} alt="M" className="h-8 w-8 object-contain dark:brightness-0 dark:invert" />
+                            <h1 className="text-xl font-bold text-gray-900 dark:text-white">DM</h1>
                         )}
                     </div>
                 </div>
