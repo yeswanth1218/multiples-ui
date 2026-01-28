@@ -41,14 +41,14 @@ const DashboardLayout = () => {
     const getBreadcrumbs = () => {
         const parts = location.pathname.split('/').filter(Boolean);
         // parts will be ['dashboard', 'home'] or ['dashboard', 'sector', 'bfsi']
-        
+
         const breadcrumbs = [];
-        
+
         if (parts.includes('sector') || parts.includes('company') || parts.includes('portfolio')) {
             breadcrumbs.push('Portfolio');
             if (parts.includes('sector')) breadcrumbs.push('Sector');
             if (parts.includes('company')) breadcrumbs.push('Company');
-            
+
             const lastPart = parts[parts.length - 1];
             if (lastPart !== 'portfolio' && lastPart !== 'sector' && lastPart !== 'company') {
                 breadcrumbs.push(lastPart.charAt(0).toUpperCase() + lastPart.slice(1));
@@ -61,26 +61,33 @@ const DashboardLayout = () => {
                 breadcrumbs.push('Home');
             }
         }
-        
+
         return breadcrumbs;
     };
 
     const breadcrumbs = getBreadcrumbs();
 
+    // DEMO MODE: Original navigation items (commented out for demo)
+    // const navItems = [
+    //     { icon: Home, label: 'Home', path: '/dashboard/home' },
+    //     { icon: CheckSquare, label: 'Overview', path: '/dashboard/overview' },
+    //     { icon: ListTodo, label: 'Action Items', path: '/dashboard/action-items' },
+    //     { icon: BarChart2, label: 'Portfolio', path: '/dashboard/portfolio' },
+    //     { icon: FileText, label: 'Notes', path: '/dashboard/notes' },
+    //     { icon: Workflow, label: 'Workflow', path: '/dashboard/workflow' },
+    // ];
+
+    // DEMO MODE: Simplified navigation with only Overview and Portfolio
     const navItems = [
-        { icon: Home, label: 'Home', path: '/dashboard/home' },
         { icon: CheckSquare, label: 'Overview', path: '/dashboard/overview' },
-        { icon: ListTodo, label: 'Action Items', path: '/dashboard/action-items' },
         { icon: BarChart2, label: 'Portfolio', path: '/dashboard/portfolio' },
-        { icon: FileText, label: 'Notes', path: '/dashboard/notes' },
-        { icon: Workflow, label: 'Workflow', path: '/dashboard/workflow' },
     ];
 
     const isItemActive = (itemPath) => {
         if (itemPath === '/dashboard/portfolio') {
-            return location.pathname.startsWith('/dashboard/portfolio') || 
-                   location.pathname.startsWith('/dashboard/sector') || 
-                   location.pathname.startsWith('/dashboard/company');
+            return location.pathname.startsWith('/dashboard/portfolio') ||
+                location.pathname.startsWith('/dashboard/sector') ||
+                location.pathname.startsWith('/dashboard/company');
         }
         return location.pathname === itemPath;
     };
@@ -167,13 +174,14 @@ const DashboardLayout = () => {
                         >
                             <Printer size={18} />
                         </button>
-                        <button
+                        {/* DEMO MODE: Notification button commented out */}
+                        {/* <button
                             onClick={() => navigate('/dashboard/notifications')}
                             className="p-2 rounded-full bg-gray-100 dark:bg-brand-muted/20 text-gray-600 dark:text-white hover:bg-gray-200 dark:hover:bg-brand-muted/30 transition-colors relative"
                         >
                             <Bell size={18} />
                             <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-brand-primary rounded-full border-2 border-white dark:border-brand-dark"></span>
-                        </button>
+                        </button> */}
                         <button
                             onClick={toggleTheme}
                             className="p-2 rounded-full bg-gray-100 dark:bg-brand-muted/20 text-gray-600 dark:text-white hover:bg-gray-200 dark:hover:bg-brand-muted/30 transition-colors"

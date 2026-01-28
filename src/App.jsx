@@ -42,32 +42,35 @@ export default function App() {
       <TaskProvider>
         <BrowserRouter>
           <Routes>
-          {/* Login Route */}
-          <Route path="/" element={<LoginPage />} />
+            {/* Login Route */}
+            <Route path="/" element={<LoginPage />} />
 
-          {/* Dashboard Routes */}
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<Navigate to="home" replace />} />
-            <Route path="home" element={<HomePage />} />
-            <Route path="sector/:sectorId" element={<SectorPage />} />
-            <Route path="company/:companyId" element={<CompanyPage />} />
-            <Route path="overview" element={<OverviewPage chartData={chartData} tableData={tableData} />} />
-            <Route path="action-items" element={<ActionItemsPage />} />
-            <Route path="action-items/:itemId" element={<ActionItemDetailPage />} />
-            <Route path="portfolio" element={<PortfolioPage />} />
-            <Route path="workflow" element={<WorkflowPage />} />
-            
-            {/* Newly implemented pages */}
-            <Route path="notifications" element={<NotificationsPage />} />
-            <Route path="notes" element={<NotesPage />} />
-            <Route path="emails" element={<EmailsPage />} />
-            <Route path="schedule" element={<SchedulePage />} />
-            <Route path="team" element={<TeamPage />} />
-          </Route>
+            {/* Dashboard Routes */}
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              {/* DEMO MODE: Redirect to Overview by default */}
+              <Route index element={<Navigate to="overview" replace />} />
+              <Route path="home" element={<Navigate to="/dashboard/overview" replace />} />
 
-          {/* Catch-all redirect */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+              {/* DEMO MODE: Active pages for demo */}
+              <Route path="overview" element={<OverviewPage chartData={chartData} tableData={tableData} />} />
+              <Route path="portfolio" element={<PortfolioPage />} />
+              <Route path="sector/:sectorId" element={<SectorPage />} />
+              <Route path="company/:companyId" element={<CompanyPage />} />
+
+              {/* DEMO MODE: Original routes (commented out for demo) */}
+              {/* <Route path="action-items" element={<ActionItemsPage />} /> */}
+              {/* <Route path="action-items/:itemId" element={<ActionItemDetailPage />} /> */}
+              {/* <Route path="workflow" element={<WorkflowPage />} /> */}
+              {/* <Route path="notifications" element={<NotificationsPage />} /> */}
+              {/* <Route path="notes" element={<NotesPage />} /> */}
+              {/* <Route path="emails" element={<EmailsPage />} /> */}
+              {/* <Route path="schedule" element={<SchedulePage />} /> */}
+              {/* <Route path="team" element={<TeamPage />} /> */}
+            </Route>
+
+            {/* Catch-all redirect */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </BrowserRouter>
       </TaskProvider>
     </SectorProvider>
